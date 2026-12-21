@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access Code</title>
+    <link
+      rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body class="index-page">
+    {% with messages = get_flashed_messages(with_categories=True) %} {% if
+    messages %} {% for category, message in messages %}
+    <p class="{{ category }}">{{ message }}</p>
+    {% endfor %} {% endif %} {% endwith %}
+    <div class="wrapper">
+      <form action="{{ url_for('access') }}" method="post">
+        <div class="login-box">
+          <label for="access"><h1>Access Code:</h1></label>
+
+          <input
+            type="text"
+            name="access_code"
+            placeholder="Enter Access Code"
+            required
+          />
+          <br />
+          <br />
+          <br />
+          <br />
+          <button type="submit" class="btn">Enter</button>
+          <br />
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

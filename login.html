@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Care System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body class="index-page">
+    <div class="wrapper">
+      <!-- Flash Messages Display -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <form action="{{ url_for('login') }}" method="POST">
+        <div class="login-box">
+          <h1>Welcome</h1>
+
+          <label for="username">Username: </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter Username"
+            required
+          />
+          <br /><br />
+
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+          />
+          <br /><br />
+
+          <button type="submit" class="btn">Login</button>
+          <br />
+          <a href="{{ url_for('register') }}"
+            >Don't have an account? Register here.</a
+          >
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

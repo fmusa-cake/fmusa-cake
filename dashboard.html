@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body class="dashboard-page">
+    <header>
+      <h1>XXX Assisted Living Facility</h1>
+    </header>
+
+    <nav class="top-nav">
+      <input type="text" placeholder="Search..." />
+      <div class="nav-buttons">
+        <button>Create</button>
+        <button onclick="window.location.href='login'">Logout</button>
+      </div>
+    </nav>
+
+    <main class="grid-container">
+      {% for patient in patients %}
+      <div class="grid-item" 
+           data-patient-name="{{ patient.name }}" 
+           data-patient-id="{{ patient.id }}" 
+           data-view-url="{{ url_for('view_patient', patient_id=patient.id) }}"
+           data-edit-url="{{ url_for('update_patient', patient_id=patient.id) }}"
+           onclick="openModal(this)">
+          <span class="icon">👤</span>
+          <p>{{ patient.name }}</p>
+      </div>
+      {% endfor %}
+  </main>
+  
+  <!-- Pop-up Modal -->
+  <div id="popup-modal" class="modal">
+      <div class="modal-content">
+          <span class="close" onclick="closeModal()">&times;</span>
+          <h3 id="modal-patient-name">Options</h3>
+          <div class="modal-buttons">
+              <button class="btn view"><i>👁️</i> View</button>
+              <button class="btn update"><i>✏️</i> Update</button>
+              <button class="btn delete"><i>🗑️</i> Delete</button>
+          </div>
+      </div>
+  </div>  
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

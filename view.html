@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Profile - {{ patient.name }}</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: top;
+        height: 100vh;
+        background-color: #f4f4f4;
+      }
+      .container {
+        width: 80%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+        margin-top: 20px;
+      }
+      .tab-button {
+        padding: 8px 12px;
+        border: none;
+        background: #ccc;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+      .tab-button.active {
+        background: #888;
+        color: white;
+        font-weight: bold;
+      }
+      .tab-content {
+        display: none;
+        padding: 15px;
+        background: #eaeaea;
+        border-radius: 5px;
+        margin-top: 10px;
+        border-style: solid;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .patient-info {
+        margin-right: 50%;
+        margin-bottom: 50px;
+        background: whitesmoke;
+        border-style: solid;
+        border-width: 2px;
+        width: 600px;
+        text-align: center;
+        height: 250px;
+        font-size: 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .details {
+        background: white;
+        align-items: center;
+        margin-top: px;
+        width: 400px;
+        height: 150px;
+        border-style: solid;
+        border-width: 1px;
+      }
+      .tabs-container {
+        margin-right: 50%;
+      }
+      .profile-pic {
+        font-size: 100px;
+        display: flex;
+        text-align: left;
+        justify-content: center;
+      }
+      .report-container {
+        position: absolute;
+        right: 100px;
+        top: 150px;
+        width: 300px;
+        height: 300px;
+        background: whitesmoke;
+        border: 1px solid #ccc;
+        padding: 15px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      textarea {
+        width: 100%;
+        height: 200px;
+        resize: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h2>{{ patient.name }}'s Profile</h2>
+        <div class="nav-buttons">
+          <button
+            class="btn dashboard"
+            onclick="window.location.href='{{ url_for('dashboard') }}'"
+          >
+            Return to Dashboard
+          </button>
+          <button
+            class="btn logout"
+            onclick="window.location.href='{{ url_for('logout') }}'"
+          >
+            Logout
+          </button>
+        </div>
+      </header>
+      <br />
+      <br />
+
+      <div class="content">
+        <div class="report-container">
+          <h3>Patient Reports</h3>
+          <form
+            action="{{ url_for('update_reports', patient_id=patient.id) }}"
+            method="POST"
+          >
+            <textarea id="reports" name="reports">
+{{ patient.reports or 'No reports available.' }}</textarea
+            >
+            <button type="submit">Save Reports</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Patient Info Section -->
+      <div class="content">
+        <div class="patient-info">
+          <div class="profile-pic">&#128100;</div>
+          <div class="details">
+            <strong>Name:</strong> {{ patient.name }}<br />
+            <strong>DOB:</strong> {{ patient.birthday }}<br />
+            <strong>Room #:</strong> {{ patient.room_number }}<br />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs Section -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="overview">
+            Overview
+          </button>
+          <button class="tab-button" data-tab="nursing">Nursing Staff</button>
+          <button class="tab-button" data-tab="medications">Medications</button>
+          <button class="tab-button" data-tab="diagnosis">Diagnosis</button>
+          <button class="tab-button" data-tab="emergency">Emergency</button>
+        </div>
+
+        <div class="tab-container">
+          <!-- Overview Tab -->
+          <div id="overview" class="tab-content active">
+            <h4>Overview</h4>
+            <p>
+              <strong>Recent Reports:</strong> {{ patient.reports or "No reports
+              available." }}
+            </p>
+          </div>
+
+          <!-- Nursing Staff Tab -->
+          <div id="nursing" class="tab-content">
+            <table>
+              <h4>Nurses Assigned</h4>
+              <tr>
+                <td>Nurse Jackson</td>
+              </tr>
+              <tr>
+                <td>Nurse Emily</td>
+              </tr>
+              <tr>
+                <td>Nurse Roberts</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Medications Tab -->
+          <div id="medications" class="tab-content">
+            <h4>Medications</h4>
+            <p>{{ patient.medication or "No medications assigned." }}</p>
+          </div>
+
+          <!-- Diagnosis Tab -->
+          <div id="diagnosis" class="tab-content">
+            <h4>Diagnosis</h4>
+            <p>{{ patient.diagnosis or "No diagnosis available." }}</p>
+          </div>
+
+          <!-- Emergency Contacts Tab -->
+          <div id="emergency" class="tab-content">
+            <h4>Emergency Contacts</h4>
+            <table>
+              <tr>
+                <th>Name</th>
+                <th>Relation</th>
+                <th>Phone</th>
+              </tr>
+              <tr>
+                <td>John Doe</td>
+                <td>Son</td>
+                <td>📞 (123) 456-7890</td>
+              </tr>
+              <tr>
+                <td>Jane Smith</td>
+                <td>Daughter</td>
+                <td>📞 (987) 654-3210</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabButtons = document.querySelectorAll(".tab-button");
+        const tabContents = document.querySelectorAll(".tab-content");
+
+        tabButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const tabId = this.getAttribute("data-tab");
+
+            tabButtons.forEach((btn) => btn.classList.remove("active"));
+            tabContents.forEach((content) =>
+              content.classList.remove("active")
+            );
+
+            this.classList.add("active");
+            const selectedContent = document.getElementById(tabId);
+            if (selectedContent) {
+              selectedContent.classList.add("active");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

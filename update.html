@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Information</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: top;
+        height: 100vh;
+        background-color: #f4f4f4;
+      }
+      .container {
+        width: 80%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        gap: 20px;
+      }
+      .patient-card {
+        text-align: center;
+        padding: 20px;
+        height: auto;
+      }
+      .profile-pic {
+        font-size: 100px;
+        display: block;
+        margin: auto;
+      }
+      .info-box {
+        flex-grow: 1;
+        border: 2px solid black;
+        padding: 10px;
+        border-radius: 5px;
+      }
+      .info-box textarea {
+        width: 100%;
+        height: 200px;
+        border: 1px solid #ccc;
+        resize: none;
+      }
+      .edit-button {
+        display: block;
+        margin: 10px auto;
+        padding: 5px 15px;
+        border: none;
+        background: #ccc;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+      .patient-list {
+        text-align: left;
+        margin-top: 15px;
+      }
+      .patient-list li {
+        cursor: pointer;
+        padding: 5px;
+        border: 1px solid #ccc;
+        margin: 5px 0;
+        background: #f9f9f9;
+      }
+      .patient-list li:hover {
+        background: #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="patient-card">
+        <div class="nav-buttons">
+          <button
+            class="btn dashboard"
+             onclick="window.location.href='{{ url_for('dashboard') }}'"
+          >
+            Return to Dashboard
+          </button>
+        </div>
+        <div class="profile-pic">&#128100;</div>
+        <div>
+          <strong>Name:</strong> {{ patient.name }}<br />
+          <strong>DOB:</strong> {{ patient.birthday }}<br />
+          <strong>Room #:</strong> {{ patient.room_number }}<br />
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3 id="info-title">PATIENT NOTES</h3>
+        <form
+          method="POST"
+          action="{{ url_for('update_patient', patient_id=patient.id) }}"
+        >
+          <textarea id="info-text" name="notes">
+{{ patient.notes or "" }}</textarea
+          >
+          <button class="edit-button" type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function updateInfo(category) {
+        document.getElementById("info-title").innerText = category;
+        document.getElementById("info-text").value = "";
+      }
+    </script>
+  </body>
+</html>

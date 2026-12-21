@@ -1,0 +1,189 @@
+.login-box {
+    width: 400px;
+    height: 220px;
+    border: 5px;
+    padding: 80px;
+    margin-top: 100px;
+    margin-right: auto;
+    margin-left: auto;
+    background-color: #f0feff;
+    text-align: center;
+    font-size: 20px;
+    border-radius: 25px;
+  }
+
+.index-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+  }
+
+.login-box input {
+    width: 300px;
+    height: 35px;
+    border-radius: 40px;
+    background: #dceaea;
+  }
+h1 {
+    font-size: 50;
+  }
+.login-text {
+  margin-bottom: 500px;
+}
+
+/* General Page Styles */
+.dashboard-page {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f8f8;
+}
+
+/* Header */
+.dashboard-page header {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 20px;
+}
+
+/* Navigation Bar */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 10px 20px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top-nav input {
+  width: 60%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.nav-buttons button {
+  background-color: #f1f1f1;
+  border: none;
+  padding: 8px 12px;
+  margin: 0 5px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.nav-buttons .logout {
+  background-color: #ddd;
+}
+
+/* Grid Layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 20px;
+}
+
+.grid-item {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.grid-item:hover {
+  background: #e0e0e0;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  text-align: center;
+  width: 300px;
+  margin: 15% auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+  float: right;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.btn {
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.view {
+  background: #3498db;
+  color: white;
+}
+
+.update {
+  background: #f1c40f;
+  color: white;
+}
+
+.delete {
+  background: #e74c3c;
+  color: white;
+}
+
+.flash-messages {
+  text-align: center;
+  margin: 10px auto;
+  padding: 10px;
+  width: 80%;
+}
+
+.flash-message {
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.flash-message.danger {
+  background-color: #ffcccc;
+  color: #cc0000;
+}
+
+.flash-message.success {
+  background-color: #ccffcc;
+  color: #008000;
+}
+

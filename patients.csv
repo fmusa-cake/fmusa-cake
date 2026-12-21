@@ -1,0 +1,18 @@
+name,birthday,room_number,diagnosis,medication,reports,notes
+John Doe,11/23/1978,101,Flu,Paracetamol,Recovering well,Takes afternoon naps but struggles with nighttime sleep. Prefers meals in their room rather than dining hall.
+Jane Smith,05/06/1984,202,Asthma,Inhaler,Requires daily checkups,Enjoys reading; requests new books weekly.Engages well in physical therapy sessions.
+Mike Johnson,02/10/1956,305,Diabetes,Insulin,Needs regular monitoring,Complains of knee pain; prefers to use a walker. Occasionally forgets staff names but recognizes faces. 
+Sarah Brown,10/19/1988,410,Hypertension,Beta Blockers,Stable condition,Will not take medication if not monitored! Family visits every Sunday and improves mood significantly. 
+David Wilson,08/31/1969,512,Pneumonia,Antibiotics,Under observation,Appetite is good; prefers soft foods.Has occasional confusion in the evenings (possible sundowning).
+Zelma Davis,03/03/1977,206,Dementia, Donepezil,Needs regular monitoring,Patient enjoys moring walks in the garden but requires assistance. Responds well to music therapy. 
+Alice Thompson,04/12/1938,103,Dementia,Donepezil,"Mild confusion, requires assistance with daily tasks.",Enjoys classical music; responds positively to familiar tunes.
+George Wilson,07/19/1945,102,Arthritis,Naproxen,"Joint pain in knees, limited mobility.",Prefers to stay in his room; enjoys crossword puzzles."
+Helen Carter,09/05/1932,103,Parkinson’s Disease,Carbidopa-Levodopa,"Tremors in hands, slow movement.",Likes morning coffee; struggles with buttoning clothes.
+James Anderson,11/22/1939,304,Alzheimer’s Disease,Memantine,"Occasionally forgets where he is, but recognizes staff.","Enjoys watching old western movies; sometimes confused about time.
+Margaret Lewis,01/30/1947,405,Osteoporosis,Alendronate,"Has experienced minor falls, uses a walker.",Loves knitting; prefers quiet environments.
+Richard Hall,06/15/1942,506,Chronic Obstructive Pulmonary Disease (COPD),Inhalers,"Frequent shortness of breath, needs oxygen at night.","Enjoys gardening but avoids strenuous activity.
+Barbara Adams,08/28/1935,107,Diabetes,Metformin,"Maintains a strict diet but needs monitoring.",Enjoys baking with supervision; good mood in the mornings.
+Thomas White,02/11/1949,108,Heart Disease,Aspirin,"Occasional dizziness, takes medication daily.",Loves jazz music; prefers socializing in small groups.
+Dorothy Clark,03/25/1936,209,Hypertension,Lisinopril,"Blood pressure well-controlled, occasional fatigue.",Enjoys writing letters to family; loves storytelling.
+
+
